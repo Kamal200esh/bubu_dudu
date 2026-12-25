@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bubu & Dudu's Happy Button</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Trebuchet MS',Arial,sans-serif;background:linear-gradient(135deg,#ffe5ef,#f1e7ff,#e2f8ff);color:#654b67;overflow-x:hidden}
+.wrap{max-width:850px;margin:auto;padding:28px 18px 55px;text-align:center}
+h1{font-size:clamp(2rem,6vw,3.3rem);margin:10px 0;color:#d66b9c;text-shadow:2px 3px #fff}
+.sub{font-size:1.05rem;margin:0 auto 20px;max-width:620px;line-height:1.6}
+.scene{height:190px;display:flex;align-items:end;justify-content:center;gap:22px;position:relative;margin:8px auto 18px}
+.character{font-size:104px;filter:drop-shadow(0 8px 4px #d9b8d0);animation:bob 2s ease-in-out infinite}
+.character:nth-child(2){animation-delay:.4s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(3deg)}}
+.card{background:#ffffffd9;border:3px solid #fff;border-radius:26px;padding:24px;box-shadow:0 12px 30px #bd94bd35;margin:18px auto;text-align:left;max-width:680px}
+.progress{height:10px;background:#f4dce9;border-radius:20px;overflow:hidden;margin:12px 0 22px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#ff8fba,#b79aff);transition:width .35s}
+.qnum{font-size:.85rem;color:#b56f99;font-weight:bold;letter-spacing:1px}
+.question{font-size:1.35rem;font-weight:bold;margin:8px 0 16px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer{border:2px solid #f4cadd;background:#fff7fb;border-radius:16px;padding:13px 10px;font-size:1rem;color:#76556f;cursor:pointer;transition:.2s}
+.answer:hover{transform:translateY(-2px);background:#ffe7f1;border-color:#ed8bb4}
+.answer.selected{background:#ffd6e7;border-color:#dc6c9e;box-shadow:0 0 0 3px #f9d6e5}
+.feedback{min-height:28px;color:#bd6391;font-weight:bold;margin-top:12px}
+.next{display:block;margin:18px 0 0 auto;background:#a98be8;color:white;border:0;border-radius:30px;padding:12px 25px;font-size:1rem;font-weight:bold;cursor:pointer}
+.next:disabled{opacity:.4;cursor:not-allowed}
+.unlock{display:none;text-align:center}
+.bigbutton{border:0;border-radius:999px;padding:20px 34px;font-size:clamp(1.2rem,4vw,1.7rem);font-weight:900;color:#fff;background:linear-gradient(135deg,#ff79ad,#a78bfa);box-shadow:0 9px 0 #c66a9a,0 16px 25px #c88cb855;cursor:pointer;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 9px 0 #c66a9a,0 0 28px #ff8fba}}
+.bigbutton:active{transform:translateY(5px);box-shadow:0 4px 0 #c66a9a}
+.result{display:none;text-align:center;position:relative;overflow:hidden}
+.result h2{color:#e16b9e;font-size:2rem;margin:5px}
+.result p{font-size:1.12rem;line-height:1.6}
+.happy-scene{font-size:clamp(4rem,13vw,7rem);margin:16px 0;animation:party .7s ease-in-out infinite alternate}
+@keyframes party{from{transform:rotate(-8deg) scale(1)}to{transform:rotate(8deg) scale(1.12)}}
+.confetti{position:fixed;top:-30px;font-size:24px;pointer-events:none;animation:fall linear forwards;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(700deg);opacity:.2}}
+.note{font-size:.85rem;color:#a27c9e;margin-top:20px}
+@media(max-width:520px){.answers{grid-template-columns:1fr}.scene{height:155px}.character{font-size:85px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🐻 Bubu & Dudu's Smile Mission 🐰</h1>
+  <p class="sub">Hey, cutie! Bubu and Dudu have a tiny mission for you. Answer their silly questions first… then you'll unlock a very special happiness button! 💗</p>
+
+  <div class="scene" aria-label="Bubu and Dudu">
+    <div class="character">🐻</div><div class="character">🐰</div>
+  </div>
+
+  <section class="card" id="quiz">
+    <div class="qnum" id="qnum">QUESTION 1 OF 5</div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="question" id="question">If a potato could talk, what would it say first?</div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next" id="next" disabled>Next silly question ➜</button>
+  </section>
+
+  <section class="card unlock" id="unlock">
+    <h2>🎉 Mission completed!</h2>
+    <p>Bubu and Dudu are ready to give you the biggest virtual hug ever.</p>
+    <p><strong>One last thing… tap the button!</strong></p>
+    <div style="text-align:center;padding:12px">
+      <button class="bigbutton" id="happyBtn">✨ CLICK HERE TO BE HAPPY! ✨</button>
+    </div>
+  </section>
+
+  <section class="card result" id="result">
+    <h2>YAYYYY! SMILE ACTIVATED! 💖</h2>
+    <div class="happy-scene">🐻💕🐰</div>
+    <p>Bubu says: “You deserve all the hugs!”</p>
+    <p>Dudu says: “No frowning allowed… only cute little smiles!” 🥰</p>
+    <h2>I just always wanted to see a bright smile on you. 😊💗</h2>
+    <button class="next" style="margin:18px auto 0" onclick="again()">Replay the smile mission ↻</button>
+  </section>
+  <p class="note">Made with extra sprinkles of cuteness by someone who wants to see you smile. 🌷</p>
+</div>
+<script>
+const questions = [
+ {q:"If a potato could talk, what would it say first?",a:["I’m a-peeling! 🥔","Please don't mash my dreams","Where are my fries?","I need a tiny hat"],f:"Bubu is laughing so hard he nearly rolled off the sofa! 😂"},
+ {q:"Choose your official superpower:",a:["Making snacks appear 🍟","Sleeping for 24 hours 😴","Finding lost chocolates 🍫","Making everyone giggle 🤭"],f:"Dudu says this power is extremely important. Very professional!"},
+ {q:"A tiny penguin knocks on your door. You…",a:["Invite it for tea ☕","Ask for its autograph ✍️","Give it a tiny hug 🐧","Ask where it parked"],f:"The penguin has officially joined Bubu & Dudu's friend group!"},
+ {q:"Which one is the most suspicious?",a:["A smiling banana 🍌","A dancing spoon 🥄","A chicken wearing sunglasses 😎","All of them!"],f:"Correct answer: never trust a banana with a secret. 🤫"},
+ {q:"Bubu offers you one giant hug. Your response?",a:["HUG ATTACK! 🫂","One more, please!","Only if Dudu joins!","Hug them both forever 💗"],f:"Awww! Bubu and Dudu are doing happy wiggles! 🥹"}
+];
+let current=0, selected=-1;
+const qnum=document.getElementById('qnum'),question=document.getElementById('question'),answers=document.getElementById('answers'),feedback=document.getElementById('feedback'),next=document.getElementById('next'),bar=document.getElementById('bar');
+function render(){
+ selected=-1; qnum.textContent=`QUESTION ${current+1} OF ${questions.length}`;question.textContent=questions[current].q;
+ answers.innerHTML='';feedback.textContent='';next.disabled=true;
+ bar.style.width=`${current/questions.length*100}%`;
+ questions[current].a.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>choose(i,b);answers.appendChild(b)});
+ next.textContent=current===questions.length-1?'Unlock my happiness button 💖':'Next silly question ➜';
+}
+function choose(i,el){selected=i;document.querySelectorAll('.answer').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');feedback.textContent=questions[current].f;next.disabled=false}
+next.onclick=()=>{if(selected<0)return;current++;if(current<questions.length)render();else{document.getElementById('quiz').style.display='none';document.getElementById('unlock').style.display='block';bar.style.width='100%'}};
+document.getElementById('happyBtn').onclick=()=>{
+ document.getElementById('unlock').style.display='none';document.getElementById('result').style.display='block';
+ for(let i=0;i<75;i++){const c=document.createElement('div');c.className='confetti';c.textContent=['💗','💕','🌸','✨','💖','🐻','🐰'][Math.floor(Math.random()*7)];c.style.left=Math.random()*100+'vw';c.style.animationDuration=(2+Math.random()*3)+'s';c.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),6000)}
+};
+function again(){current=0;document.getElementById('result').style.display='none';document.getElementById('quiz').style.display='block';render()}
+render();
+</script>
+</body>
+</html>
